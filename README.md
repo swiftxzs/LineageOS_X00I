@@ -1,20 +1,15 @@
-![Unofficial LineageOS 18.1 • Android 11 for ASUS ZenFone 4 Max and 4 Max Pro (X00I)](banner.svg)
+![LineageOS 18.1 for ASUS ZenFone 4 Max and 4 Max Pro (X00I) · Unofficial Android 11](banner.svg)
 
-<div align="center">
+**[Releases](https://github.com/swiftxzs/LineageOS_X00I/releases)**　 [Install](#flashing)　 [Update](#updating)　 [Build](#building)　 [Source](#source-trees)
 
-**[Releases](https://github.com/swiftxzs/LineageOS_X00I/releases)** · [Hardware](#hardware-status) · [Install](#flashing) · [Update](#updating) · [Build](#building) · [Source trees](#source-trees) · [Credits](#credits)
-
-</div>
-
-This unofficial Android 11 port pairs the Mi-Thorium vendor stack with a Linux 4.19 kernel built using Clang 14 and ThinLTO.
-
-| Supported model | Device IDs | Required ASUS firmware |
-| :--- | :--- | :--- |
-| ZenFone 4 Max / 4 Max Pro (ZC554KL) | `X00I` · `X00ID` | Android 9 Pie · `16.0200.1907.28` |
-
-**Patch levels** · Android `2026-12-05` (community backports) · Vendor `2020-03-05`
+**ZC554KL** (`X00I` / `X00ID`) · Linux `4.19.325` with ThinLTO · Mi-Thorium vendor
 
 ## Hardware status
+
+**Working** · Dual SIM, mobile data, Wi-Fi, Bluetooth, GPS, audio, all three cameras, fingerprint unlock, navigation keys, charging and 41/41 sensors.
+
+<details>
+<summary>Hardware, kernel and patch levels</summary>
 
 | Component | Reported working |
 | :--- | :--- |
@@ -26,8 +21,7 @@ This unofficial Android 11 port pairs the Mi-Thorium vendor stack with a Linux 4
 | Sensors | All 41 sensors, including accelerometer, gyroscope, compass, light and proximity |
 | Battery | PMI8950 charging and a 5,000 mAh power profile |
 
-<details>
-<summary><strong>Kernel, firmware and hardware details</strong></summary>
+**Patch levels** · Android `2026-12-05` (community backports) · Vendor `2020-03-05`
 
 | Component | Details |
 |---|---|
@@ -44,27 +38,23 @@ This unofficial Android 11 port pairs the Mi-Thorium vendor stack with a Linux 4
 
 ## Flashing
 
+Start with stock **ASUS Android 9 Pie `16.0200.1907.28`** on the ZC554KL. You’ll need an unlocked bootloader, SebaUbuntu’s Lineage Recovery (recommended) or TWRP, and ADB on your computer.
+
 > [!WARNING]
-> A clean install erases your data. Back up your files off the phone before formatting.
-> Keep the ASUS firmware on this device. Never flash Xiaomi `modem`, `tz`, `rpm`, `sbl1` or `aboot` partitions.
-
-### Before you start
-
-- Confirm the model and firmware above and unlock the bootloader.
-- Install SebaUbuntu’s Lineage Recovery (recommended) or TWRP.
-- Set up ADB on your computer. Download the X00I ROM ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) when available.
-- If you want Google apps, download an **ARM64 Android 11** GApps package too.
+> Back up your files off the phone before unlocking or formatting. A clean install erases your data.
+>
+> Never flash Xiaomi firmware partitions (`modem`, `tz`, `rpm`, `sbl1`, `aboot`) on the X00I.
 
 ### Clean install
 
-Boot into recovery with **Power + Volume Down**. Follow the column for your recovery.
+Get the X00I ROM ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) when available. Hold **Power + Volume Down** to enter recovery.
 
 | Step | Lineage Recovery | TWRP |
 | :--- | :--- | :--- |
 | 1. Format data | Factory reset → Format data/factory reset → Format data | Wipe → Format Data → type `yes`, then wipe Dalvik and System |
 | 2. Start sideload | Apply update → Apply from ADB | Advanced → ADB Sideload |
 
-Connect the phone to your computer. Open a terminal in the download folder and replace the example filename with your ZIP’s exact name.
+Connect over USB. From the download folder, run this command with the exact ZIP filename.
 
 ```bash
 adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
@@ -72,15 +62,15 @@ adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
 
 Lineage Recovery may warn about the unofficial `testkey` signature. Only select **Yes** if you trust the source and have verified the package.
 
-For optional Google apps, start sideload again and send the GApps ZIP **before the first boot**. Then select **Reboot system now**.
+For Google apps (ARM64, Android 11), start sideload again and send the GApps ZIP **before the first boot**. Then select **Reboot system now**.
 
 ### Updating
 
-For an update on the same ROM, back up your data and check the release notes for any special instructions. Boot into recovery, **skip formatting**, and start sideload using step 2 above. Run the same ADB command with the new ZIP filename, then reboot.
+Check the release notes and back up your data. For the same ROM, **skip formatting**. Start at step 2, sideload the new ZIP and reboot.
 
 ## Building
 
-Start with a Linux build environment with `repo` and Git LFS installed. These commands fetch the [X00I manifest](local_manifests/x00i-18.1.xml) directly into the new source tree.
+On Linux, install `repo`, Git LFS and `curl` before syncing the [X00I manifest](local_manifests/x00i-18.1.xml).
 
 ```bash
 mkdir -p ~/lineage-18.1 && cd ~/lineage-18.1
@@ -97,80 +87,46 @@ mka bacon -j$(nproc)
 
 ## Source trees
 
-<details>
-<summary><strong>zenfone4max-4.19-port</strong> · Porting guide</summary>
-
-[**zenfone4max-4.19-port**](https://github.com/swiftxzs/zenfone4max-4.19-port) · `main`
-
-Companion repo: `default.xml` kernel manifest, `x00i-mithorium.xml` ROM manifest, symlink/repack scripts, and porting docs
-
-</details>
+[Device tree](https://github.com/swiftxzs/android_device_asus_X00I) · [Vendor blobs](https://github.com/swiftxzs/proprietary_vendor_asus_X00I) · [Linux kernel](https://github.com/swiftxzs/kernel_msm-4.19) · [Board configuration](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) · [Touch and fingerprint](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) · [Audio](https://github.com/swiftxzs/kernel_techpack_audio-legacy) · [Camera](https://github.com/swiftxzs/kernel_techpack_camera-legacy) · [Porting guide](https://github.com/swiftxzs/zenfone4max-4.19-port)
 
 <details>
-<summary><strong>kernel_msm-4.19</strong> · Linux kernel</summary>
-
-[**kernel_msm-4.19**](https://github.com/swiftxzs/kernel_msm-4.19) · `mithorium/a13/master`
-
-Linux `4.19.325-cip136-st20` kernel with `x00i_defconfig`: Clang 14 ThinLTO, TCP BBR, `fq`/`fq_codel`, WireGuard 1.0, exFAT, ZSTD + ZRAM writeback, `HZ_250`, power-efficient workqueues, and stripped unused drivers/debug overhead
-
-</details>
-
-<details>
-<summary><strong>kernel_devicetree_xiaomi-msm8937</strong> · Board configuration</summary>
-
-[**kernel_devicetree_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) · `dts/mi8937/4.19/master`
-
-Custom `x00i/` board DTS: PMI8950 battery/charging, clean `audio.dtsi` (dropped unused `wsa881x`/`tasha`), Goodix GT917D 400 kHz I2C + all 8 TLMM pinctrl states + 3-key capacitive map (`Back`/`Recents`), and `pstore`/`ramoops`
-
-</details>
-
-<details>
-<summary><strong>kernel_techpack_xiaomi-msm8937</strong> · Touch and fingerprint</summary>
-
-[**kernel_techpack_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) · `techpack/mi8937/4.19/master`
-
-Out-of-tree MSM8937 board drivers: Goodix `gt9xx-mi8937` touchscreen with X00I `BTN_TOUCH` reporting and Goodix fingerprint (`goodix_fp-santoni`)
-
-</details>
-
-<details>
-<summary><strong>kernel_techpack_audio-legacy</strong> · Audio</summary>
-
-[**kernel_techpack_audio-legacy**](https://github.com/swiftxzs/kernel_techpack_audio-legacy) · `audio/4.19/mithorium/master`
-
-Legacy MSM8937 WCD/ASoC audio kernel driver stack for `msm8952-snd-card-mtp`
-
-</details>
-
-<details>
-<summary><strong>kernel_techpack_camera-legacy</strong> · Camera</summary>
-
-[**kernel_techpack_camera-legacy**](https://github.com/swiftxzs/kernel_techpack_camera-legacy) · `camera/LA.UM.8.6.r1-05300-89xx.0/4.19/mithorium`
-
-Legacy MSM8937 V4L2/ISP camera kernel driver stack supporting X00I's 3 sensors (`ov16880` rear/front + `ov5675` wide-angle)
-
-</details>
-
-<details>
-<summary><strong>android_device_asus_X00I</strong> · Device tree</summary>
+<summary>Branches and X00I changes</summary>
 
 [**android_device_asus_X00I**](https://github.com/swiftxzs/android_device_asus_X00I) · `mithorium-4.19`
 
-X00I device tree rebased onto `mithorium-common`: System-as-Root & `cache`-as-`/vendor` partition layout, `X00IFrameworksResOverlay` (5000 mAh power profile), `qcom-tpd.kl` & headset keylayouts, `vendor.prop`, and Goodix/VINTF bring-up
-
-</details>
-
-<details>
-<summary><strong>proprietary_vendor_asus_X00I</strong> · Vendor blobs</summary>
+X00I device tree rebased onto `mithorium-common`: System-as-Root & `cache`-as-`/vendor` partition layout, `X00IFrameworksResOverlay` (5000 mAh power profile), `qcom-tpd.kl` & headset keylayouts, `vendor.prop`, and Goodix/VINTF bring-up.
 
 [**proprietary_vendor_asus_X00I**](https://github.com/swiftxzs/proprietary_vendor_asus_X00I) · `mithorium-4.19`
 
-Conflict-free X00I proprietary blobs extracted from ASUS Pie (zero overlap with `mithorium-common`): 3-camera `QCamera` + ArcSoft stack, 41-sensor SSC HAL (`sensors.qti`), Goodix `gx_fpd`, GateKeeper/Keystore, and Adreno `a530` firmware
+Conflict-free X00I proprietary blobs extracted from ASUS Pie (zero overlap with `mithorium-common`): 3-camera `QCamera` + ArcSoft stack, 41-sensor SSC HAL (`sensors.qti`), Goodix `gx_fpd`, GateKeeper/Keystore, and Adreno `a530` firmware.
+
+[**kernel_msm-4.19**](https://github.com/swiftxzs/kernel_msm-4.19) · `mithorium/a13/master`
+
+Linux `4.19.325-cip136-st20` kernel with `x00i_defconfig`: Clang 14 ThinLTO, TCP BBR, `fq`/`fq_codel`, WireGuard 1.0, exFAT, ZSTD + ZRAM writeback, `HZ_250`, power-efficient workqueues, and stripped unused drivers/debug overhead.
+
+[**kernel_devicetree_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) · `dts/mi8937/4.19/master`
+
+Custom `x00i/` board DTS: PMI8950 battery/charging, clean `audio.dtsi` (dropped unused `wsa881x`/`tasha`), Goodix GT917D 400 kHz I2C + all 8 TLMM pinctrl states + 3-key capacitive map (`Back`/`Recents`), and `pstore`/`ramoops`.
+
+[**kernel_techpack_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) · `techpack/mi8937/4.19/master`
+
+Out-of-tree MSM8937 board drivers: Goodix `gt9xx-mi8937` touchscreen with X00I `BTN_TOUCH` reporting and Goodix fingerprint (`goodix_fp-santoni`).
+
+[**kernel_techpack_audio-legacy**](https://github.com/swiftxzs/kernel_techpack_audio-legacy) · `audio/4.19/mithorium/master`
+
+Legacy MSM8937 WCD/ASoC audio kernel driver stack for `msm8952-snd-card-mtp`.
+
+[**kernel_techpack_camera-legacy**](https://github.com/swiftxzs/kernel_techpack_camera-legacy) · `camera/LA.UM.8.6.r1-05300-89xx.0/4.19/mithorium`
+
+Legacy MSM8937 V4L2/ISP camera kernel driver stack supporting X00I's 3 sensors (`ov16880` rear/front + `ov5675` wide-angle).
+
+[**zenfone4max-4.19-port**](https://github.com/swiftxzs/zenfone4max-4.19-port) · `main`
+
+Companion repo: `default.xml` kernel manifest, `x00i-mithorium.xml` ROM manifest, symlink/repack scripts, and porting docs.
 
 </details>
 
 ## Credits
-
 
 - [**LineageOS**](https://github.com/LineageOS) — LineageOS 18.1 & ongoing community security backports
 - [**Mi-Thorium**](https://github.com/Mi-Thorium) ([@me-cafebabe](https://github.com/me-cafebabe) & contributors) — `mithorium-common`, Linux 4.19 MSM8937 kernel/techpacks, and CAF `LA.UM.9.6.x` HALs & GPU blobs
