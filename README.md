@@ -11,7 +11,7 @@
 
 Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554KL) using the Mi-Thorium vendor stack.
 
-[**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Recovery](#install-lineage-recovery) · [Clean flash](#clean-flash) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
+[**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Recovery](#recovery) · [Clean flash](#clean-flash) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
 
 ## What works
 
@@ -49,9 +49,13 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 >
 > Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Never flash Xiaomi `modem`, `tz`, `rpm`, `sbl1` or `aboot` partitions on the X00I.
 
-### Install Lineage Recovery
+### Recovery
 
-Already using Lineage Recovery or TWRP? Skip to [Clean flash](#clean-flash) or [Updating](#updating).
+Install **one** recovery. If you already have either one, skip to [Clean flash](#clean-flash) or [Updating](#updating).
+
+<details>
+<summary><strong>Lineage Recovery by SebaUbuntu</strong> (recommended)</summary>
+
 
 1. **Check your device.** These steps require a ZenFone 4 Max or Max Pro (ZC554KL, `X00I` / `X00ID`) with an unlocked bootloader. Back up your data before unlocking.
 2. **Set up your PC.** Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and make sure `adb` and `fastboot` are on your PATH.
@@ -79,12 +83,48 @@ Already using Lineage Recovery or TWRP? Skip to [Clean flash](#clean-flash) or [
 
    Confirm that you see **Lineage Recovery** and **Apply update** before proceeding. If stock recovery opens, stop before formatting data.
 
+</details>
+
+<details>
+<summary><strong>Official TWRP by Team Win</strong> (3.2.2-0, July 2018)</summary>
+
+[Team Win’s X00I guide](https://twrp.me/asus/asuszenfone4max.html) · [All official X00I downloads](https://dl.twrp.me/X00I/)
+
+This image predates Android 11. Compatibility with this ROM is unverified. If you plan to boot stock ASUS firmware again, **keep System read-only**. Team Win warns that modifying System can prevent the stock kernel from booting because of dm-verity.
+
+1. **Check the prerequisites.** Confirm your phone is the ZC554KL (`X00I` / `X00ID`) with an unlocked bootloader. Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and add the folder to your PATH.
+2. **Download [twrp-3.2.2-0-X00I.img](https://dl.twrp.me/X00I/twrp-3.2.2-0-X00I.img.html)** from Team Win. Compare the file’s SHA-256 with the checksum on the download page. Stop if they differ.
+3. **Enter Fastboot.** Power off the phone, hold **Power + Volume Up** until Fastboot appears, then connect it to your PC over USB.
+4. **Check the connection.** Open a terminal in the download folder and run:
+
+   ```bash
+   fastboot devices
+   ```
+
+   Continue only if the phone’s serial number appears with `fastboot`.
+
+5. **Flash TWRP** to the recovery partition. Wait for both the transfer and write to report `OKAY`. Stop if either fails.
+
+   ```bash
+   fastboot flash recovery twrp-3.2.2-0-X00I.img
+   ```
+
+6. **Boot directly into TWRP.** Hold **Volume Down** while running the command below. Keep holding it until the recovery screen appears.
+
+   ```bash
+   fastboot reboot
+   ```
+
+   Confirm you see the **Team Win** screen before proceeding. If stock recovery appears, stop before wiping anything.
+
+</details>
+
 ### Clean flash
 
 Use this for a first install or when switching ROMs. Already running this build? See [Updating](#updating).
 
 1. **Back up your data** to a computer or external drive. Check that your phone is the ZC554KL and runs ASUS firmware `16.0200.1907.28`.
-2. **Check your setup.** You’ll need ADB on your PC and [SebaUbuntu’s Lineage Recovery](#install-lineage-recovery) or TWRP on the phone.
+2. **Check your setup.** You’ll need ADB on your PC and [Lineage Recovery or TWRP](#recovery) on the phone.
 3. **Download the ROM.** Save the X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
 4. **Open recovery.** If you’re already there, continue to step 5. Otherwise, power off the phone and hold **Power + Volume Down**.
 5. **Format data.** Follow the instructions for your recovery only.
