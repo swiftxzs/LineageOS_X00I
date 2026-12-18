@@ -79,7 +79,7 @@ repo init -u https://github.com/LineageOS/android.git -b lineage-18.1 --git-lfs
 ### 2. Add the Local Manifest
 ```bash
 mkdir -p .repo/local_manifests
-cp local_manifests/x00i-mithorium.xml .repo/local_manifests/
+cp local_manifests/x00i-18.1.xml .repo/local_manifests/
 ```
 *(Or fetch from [`swiftxzs/zenfone4max-4.19-port`](https://github.com/swiftxzs/zenfone4max-4.19-port).)*
 
