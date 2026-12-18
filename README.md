@@ -95,5 +95,4 @@ mka bacon -j$(nproc)
 - [**Mi-Thorium**](https://github.com/Mi-Thorium) ([@me-cafebabe](https://github.com/me-cafebabe) & contributors) — `mithorium-common`, Linux 4.19 MSM8937 kernel/techpacks, and CAF `LA.UM.9.6.x` HALs & GPU blobs
 - [**SebaUbuntu**](https://github.com/SebaUbuntu) — Original X00I device tree, Lineage Recovery, and vendor bring-up
 - [**CIP Project**](https://www.cip-project.org/) — Linux 4.19-cip LTS security backports
-- [**MisterZtr**](https://github.com/MisterZtr/LineageOS_gsi) — Release repo layout inspiration
 - **ASUS & Qualcomm CAF** — Stock X00I firmware and MSM8937 platform support
