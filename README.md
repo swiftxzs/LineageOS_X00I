@@ -1,11 +1,15 @@
-# LineageOS 18.1 for ASUS ZenFone 4 Max
+<h1 align="center">LineageOS</h1>
+
+<div align="center">
 
 ![LineageOS 18.1](https://img.shields.io/badge/LineageOS-18.1-167C80?logo=lineageos&logoColor=white)
 ![Device X00I / X00ID](https://img.shields.io/badge/Device-X00I%20%2F%20X00ID-425466)
 ![Kernel 4.19.325 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325%20ThinLTO-425466)
 ![Android security patch 2026-12-05](https://img.shields.io/badge/Android%20patch-2026--12--05-167C80)
 
-Unofficial Android 11 build for the **ZenFone 4 Max and 4 Max Pro** (ZC554KL) using the Mi-Thorium vendor stack.
+</div>
+
+Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554KL) using the Mi-Thorium vendor stack.
 
 [**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Install](#flashing) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
 
