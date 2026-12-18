@@ -1,25 +1,22 @@
-![LineageOS 18.1 for ASUS ZenFone 4 Max and 4 Max Pro (X00I) · Unofficial Android 11](banner.svg)
+# LineageOS 18.1 for ASUS ZenFone 4 Max
 
-**[Releases](https://github.com/swiftxzs/LineageOS_X00I/releases)**　 [Install](#flashing)　 [Update](#updating)　 [Build](#building)　 [Source](#source-trees)
+Unofficial Android 11 build for the **ZenFone 4 Max and 4 Max Pro** (ZC554KL, `X00I` / `X00ID`). It uses the Mi-Thorium vendor stack and Linux `4.19.325` built with ThinLTO.
 
-**ZC554KL** (`X00I` / `X00ID`) · Linux `4.19.325` with ThinLTO · Mi-Thorium vendor
+[**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Install](#flashing) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
 
-## Hardware status
+## What works
 
-**Working** · Dual SIM, mobile data, Wi-Fi, Bluetooth, GPS, audio, all three cameras, fingerprint unlock, navigation keys, charging and 41/41 sensors.
+| Hardware | Tested features |
+| :--- | :--- |
+| Network | Dual SIM, mobile data, Wi-Fi, Bluetooth and GPS |
+| Cameras | 16 MP rear, wide-angle rear and front |
+| Audio | Speaker, earpiece, microphone and headset buttons |
+| Controls | Goodix fingerprint reader, Home, Back and Recents |
+| Sensors | All 41, including motion, compass, light and proximity |
+| Battery | PMI8950 charging and a 5,000 mAh power profile |
 
 <details>
-<summary>Hardware, kernel and patch levels</summary>
-
-| Component | Reported working |
-| :--- | :--- |
-| Cellular | Dual SIM, radio and mobile data |
-| Connectivity | Wi-Fi, Bluetooth and GPS/GNSS |
-| Cameras | 16 MP rear, rear wide-angle and front camera |
-| Audio | Speaker, earpiece, microphone and headset buttons |
-| Fingerprint and keys | Goodix fingerprint reader, Home, Back and Recents |
-| Sensors | All 41 sensors, including accelerometer, gyroscope, compass, light and proximity |
-| Battery | PMI8950 charging and a 5,000 mAh power profile |
+<summary>Security patches, kernel and drivers</summary>
 
 **Patch levels** · Android `2026-12-05` (community backports) · Vendor `2020-03-05`
 
@@ -38,23 +35,23 @@
 
 ## Flashing
 
-Start with stock **ASUS Android 9 Pie `16.0200.1907.28`** on the ZC554KL. You’ll need an unlocked bootloader, SebaUbuntu’s Lineage Recovery (recommended) or TWRP, and ADB on your computer.
-
 > [!WARNING]
 > Back up your files off the phone before unlocking or formatting. A clean install erases your data.
 >
-> Never flash Xiaomi firmware partitions (`modem`, `tz`, `rpm`, `sbl1`, `aboot`) on the X00I.
+> Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Never flash Xiaomi `modem`, `tz`, `rpm`, `sbl1` or `aboot` partitions on the X00I.
 
 ### Clean install
 
-Get the X00I ROM ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) when available. Hold **Power + Volume Down** to enter recovery.
+You’ll need an unlocked bootloader, SebaUbuntu’s Lineage Recovery (recommended) or TWRP, and ADB on your computer.
+
+Download the X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) when available. Hold **Power + Volume Down** to enter recovery, then follow the column for your recovery.
 
 | Step | Lineage Recovery | TWRP |
 | :--- | :--- | :--- |
 | 1. Format data | Factory reset → Format data/factory reset → Format data | Wipe → Format Data → type `yes`, then wipe Dalvik and System |
 | 2. Start sideload | Apply update → Apply from ADB | Advanced → ADB Sideload |
 
-Connect over USB. From the download folder, run this command with the exact ZIP filename.
+Connect the phone over USB. In the download folder, replace the example filename below with the name of your ZIP.
 
 ```bash
 adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
@@ -62,11 +59,13 @@ adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
 
 Lineage Recovery may warn about the unofficial `testkey` signature. Only select **Yes** if you trust the source and have verified the package.
 
-For Google apps (ARM64, Android 11), start sideload again and send the GApps ZIP **before the first boot**. Then select **Reboot system now**.
+If you want Google apps, repeat step 2 and sideload the **ARM64 Android 11** GApps ZIP before the first boot.
+
+Select **Reboot system now**.
 
 ### Updating
 
-Check the release notes and back up your data. For the same ROM, **skip formatting**. Start at step 2, sideload the new ZIP and reboot.
+Check the release notes and back up your data. To update this ROM without wiping data, boot into recovery and **skip step 1**. Start ADB sideload, send the new ZIP and reboot.
 
 ## Building
 
@@ -87,7 +86,10 @@ mka bacon -j$(nproc)
 
 ## Source trees
 
-[Device tree](https://github.com/swiftxzs/android_device_asus_X00I) · [Vendor blobs](https://github.com/swiftxzs/proprietary_vendor_asus_X00I) · [Linux kernel](https://github.com/swiftxzs/kernel_msm-4.19) · [Board configuration](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) · [Touch and fingerprint](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) · [Audio](https://github.com/swiftxzs/kernel_techpack_audio-legacy) · [Camera](https://github.com/swiftxzs/kernel_techpack_camera-legacy) · [Porting guide](https://github.com/swiftxzs/zenfone4max-4.19-port)
+- **Android** — [Device tree](https://github.com/swiftxzs/android_device_asus_X00I) · [Vendor blobs](https://github.com/swiftxzs/proprietary_vendor_asus_X00I)
+- **Kernel** — [Linux kernel](https://github.com/swiftxzs/kernel_msm-4.19) · [Board configuration](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937)
+- **Drivers** — [Touch and fingerprint](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) · [Audio](https://github.com/swiftxzs/kernel_techpack_audio-legacy) · [Camera](https://github.com/swiftxzs/kernel_techpack_camera-legacy)
+- **Documentation** — [Porting guide](https://github.com/swiftxzs/zenfone4max-4.19-port)
 
 <details>
 <summary>Branches and X00I changes</summary>
