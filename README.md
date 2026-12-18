@@ -83,9 +83,17 @@ mka bacon -j$(nproc)
 ```
 
 ### Source Trees
-- **Manifest & Docs:** [swiftxzs/zenfone4max-4.19-port](https://github.com/swiftxzs/zenfone4max-4.19-port)
-- **Kernel & DTS:** [kernel_msm-4.19](https://github.com/swiftxzs/kernel_msm-4.19) · [kernel_devicetree_xiaomi-msm8937](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) · [techpack_xiaomi-msm8937](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) · [techpack_audio-legacy](https://github.com/swiftxzs/kernel_techpack_audio-legacy) · [techpack_camera-legacy](https://github.com/swiftxzs/kernel_techpack_camera-legacy)
-- **Device & Vendor:** [android_device_asus_X00I](https://github.com/swiftxzs/android_device_asus_X00I) · [proprietary_vendor_asus_X00I](https://github.com/swiftxzs/proprietary_vendor_asus_X00I)
+
+| Repository | Branch | Role & What's Added for X00I |
+|---|---|---|
+| [**zenfone4max-4.19-port**](https://github.com/swiftxzs/zenfone4max-4.19-port) | `main` | Companion repo: `default.xml` kernel manifest, `x00i-mithorium.xml` ROM manifest, symlink/repack scripts, and porting docs |
+| [**kernel_msm-4.19**](https://github.com/swiftxzs/kernel_msm-4.19) | `mithorium/a13/master` | Linux `4.19.325-cip136-st20` kernel with `x00i_defconfig`: Clang 14 ThinLTO, TCP BBR, `fq`/`fq_codel`, WireGuard 1.0, exFAT, ZSTD + ZRAM writeback, `HZ_250`, power-efficient workqueues, and stripped unused drivers/debug overhead |
+| [**kernel_devicetree_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) | `dts/mi8937/4.19/master` | Custom `x00i/` board DTS: PMI8950 battery/charging, clean `audio.dtsi` (dropped unused `wsa881x`/`tasha`), Goodix GT917D 400 kHz I2C + all 8 TLMM pinctrl states + 3-key capacitive map (`Back`/`Recents`), and `pstore`/`ramoops` |
+| [**kernel_techpack_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_techpack_xiaomi-msm8937) | `techpack/mi8937/4.19/master` | Out-of-tree MSM8937 board drivers: Goodix `gt9xx-mi8937` touchscreen with X00I `BTN_TOUCH` reporting and Goodix fingerprint (`goodix_fp-santoni`) |
+| [**kernel_techpack_audio-legacy**](https://github.com/swiftxzs/kernel_techpack_audio-legacy) | `audio/4.19/mithorium/master` | Legacy MSM8937 WCD/ASoC audio kernel driver stack for `msm8952-snd-card-mtp` |
+| [**kernel_techpack_camera-legacy**](https://github.com/swiftxzs/kernel_techpack_camera-legacy) | `camera/LA.UM.8.6.r1-05300-89xx.0/4.19/mithorium` | Legacy MSM8937 V4L2/ISP camera kernel driver stack supporting X00I's 3 sensors (`ov16880` rear/front + `ov5675` wide-angle) |
+| [**android_device_asus_X00I**](https://github.com/swiftxzs/android_device_asus_X00I) | `mithorium-4.19` | X00I device tree rebased onto `mithorium-common`: System-as-Root & `cache`-as-`/vendor` partition layout, `X00IFrameworksResOverlay` (5000 mAh power profile), `qcom-tpd.kl` & headset keylayouts, `vendor.prop`, and Goodix/VINTF bring-up |
+| [**proprietary_vendor_asus_X00I**](https://github.com/swiftxzs/proprietary_vendor_asus_X00I) | `mithorium-4.19` | Conflict-free X00I proprietary blobs extracted from ASUS Pie (zero overlap with `mithorium-common`): 3-camera `QCamera` + ArcSoft stack, 41-sensor SSC HAL (`sensors.qti`), Goodix `gx_fpd`, GateKeeper/Keystore, and Adreno `a530` firmware |
 
 ---
 
