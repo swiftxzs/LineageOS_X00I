@@ -6,6 +6,7 @@
 ![Device X00I / X00ID](https://img.shields.io/badge/Device-X00I%20%2F%20X00ID-425466)
 ![Kernel 4.19.325 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325%20ThinLTO-425466)
 ![Android security patch 2026-12-05](https://img.shields.io/badge/Android%20patch-2026--12--05-167C80)
+![SELinux Enforcing](https://img.shields.io/badge/SELinux-Enforcing-2E7D32)
 
 </div>
 
@@ -21,8 +22,10 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 | Cameras | 16 MP rear, wide-angle rear and front |
 | Audio | Speaker, earpiece, microphone and headset buttons |
 | Controls | Goodix fingerprint reader, Home, Back and Recents |
+| LED | Dual Red/Green charging & notification LED (solid green when full) |
 | Sensors | All 41, including motion, compass, light and proximity |
-| Battery | PMI8950 charging and a 5,000 mAh power profile |
+| Security | SELinux Enforcing, `user` build (signed), PIN/Pattern lock, opt-in FDE |
+| Battery | PMI8950 charging, 5,000 mAh power profile and real-zone thermal config |
 
 <details>
 <summary>Security patches, kernel and drivers</summary>
@@ -32,8 +35,8 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 | Component | Details |
 |---|---|
 | **Device** | ASUS ZenFone 4 Max / 4 Max Pro (`X00I` / `X00ID` / `ZC554KL`, MSM8937 + PMI8950) |
-| **OS** | LineageOS 18.1 (Android 11, System-as-Root, VINTF `COMPATIBLE`) |
-| **Kernel** | `4.19.325-cip136-st20-phoenix` — Clang 14 + ThinLTO + LLD, BBR, WireGuard 1.0, exFAT, ZSTD ZRAM, `HZ_250` |
+| **OS** | LineageOS 18.1 (Android 11, **`user` build**, **SELinux Enforcing**, System-as-Root, native VINTF `COMPATIBLE`) |
+| **Kernel** | `4.19.325-cip136-st20-phoenix` — Clang 14 ThinLTO + LLD (`-mcpu=cortex-a53`), PSI LMKD enabled, `CONFIG_DEBUG_FS=n`, BBR, WireGuard 1.0, exFAT, ZRAM, `HZ_250` |
 | **CAF HALs** | Audio / Display / Media `LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0` · Adreno `LA.UM.9.6.3.r1-06200-89xx.0` |
 | **Radio / GNSS** | `mithorium-common-4.19` (`IRadio@1.5`, `IImsRadio@1.6`, `IGnss@2.1`) |
 | **Baseband** | `MPSS.JO.3.1-00138-8937_GENNS_PACK-3` |
