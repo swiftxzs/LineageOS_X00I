@@ -1,4 +1,4 @@
-<h1 align="center">LineageOS</h1>
+<h1 align="center">LineageOS for ASUS ZenFone 4 Max</h1>
 
 <div align="center">
 
@@ -11,7 +11,7 @@
 
 Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554KL) using the Mi-Thorium vendor stack.
 
-[**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Install](#flashing) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
+[**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Recovery](#install-lineage-recovery) · [Clean flash](#clean-flash) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
 
 ## What works
 
@@ -49,14 +49,44 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 >
 > Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Never flash Xiaomi `modem`, `tz`, `rpm`, `sbl1` or `aboot` partitions on the X00I.
 
+### Install Lineage Recovery
+
+Already using Lineage Recovery or TWRP? Skip to [Clean flash](#clean-flash) or [Updating](#updating).
+
+1. **Check your device.** These steps require a ZenFone 4 Max or Max Pro (ZC554KL, `X00I` / `X00ID`) with an unlocked bootloader. Back up your data before unlocking.
+2. **Set up your PC.** Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and make sure `adb` and `fastboot` are on your PATH.
+3. **Download [SebaUbuntu’s recovery.img](https://lineage.sebaubuntu.dev/X00I/20210902/recovery.img).** From the [2 September 2021 X00I folder](https://lineage.sebaubuntu.dev/X00I/20210902/), you only need `recovery.img`. Leave `boot.img` and the older ROM ZIP alone.
+4. **Enter Fastboot.** Power off the phone. Hold **Power + Volume Up** until Fastboot appears, then connect the phone to your PC over USB.
+5. **Check the connection.** Open a terminal in the folder containing `recovery.img` and run:
+
+   ```bash
+   fastboot devices
+   ```
+
+   Continue only if you see your phone’s serial number followed by `fastboot`. If the list is empty, check the cable and USB drivers.
+
+6. **Flash the recovery partition.** Wait for both the transfer and write to report `OKAY`. Stop if either fails.
+
+   ```bash
+   fastboot flash recovery recovery.img
+   ```
+
+7. **Boot straight into recovery.** Hold **Volume Down** while running the command below. Keep holding it until recovery opens so Android doesn’t restore stock recovery on first boot.
+
+   ```bash
+   fastboot reboot
+   ```
+
+   Confirm that you see **Lineage Recovery** and **Apply update** before proceeding. If stock recovery opens, stop before formatting data.
+
 ### Clean flash
 
 Use this for a first install or when switching ROMs. Already running this build? See [Updating](#updating).
 
 1. **Back up your data** to a computer or external drive. Check that your phone is the ZC554KL and runs ASUS firmware `16.0200.1907.28`.
-2. **Prepare the phone and PC.** Unlock the bootloader, install SebaUbuntu’s Lineage Recovery (recommended) or TWRP, and set up ADB on your computer.
+2. **Check your setup.** You’ll need ADB on your PC and [SebaUbuntu’s Lineage Recovery](#install-lineage-recovery) or TWRP on the phone.
 3. **Download the ROM.** Save the X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
-4. **Boot into recovery.** Power off the phone, then hold **Power + Volume Down**.
+4. **Open recovery.** If you’re already there, continue to step 5. Otherwise, power off the phone and hold **Power + Volume Down**.
 5. **Format data.** Follow the instructions for your recovery only.
    - **Lineage Recovery** → Factory reset → Format data/factory reset → Format data.
    - **TWRP** → Wipe → Format Data → type `yes`. Then go to Wipe → Advanced Wipe, select Dalvik / ART Cache and System, and swipe to wipe.
