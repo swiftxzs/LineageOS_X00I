@@ -1,6 +1,11 @@
 # LineageOS 18.1 for ASUS ZenFone 4 Max
 
-Unofficial Android 11 build for the **ZenFone 4 Max and 4 Max Pro** (ZC554KL, `X00I` / `X00ID`). It uses the Mi-Thorium vendor stack and Linux `4.19.325` built with ThinLTO.
+![LineageOS 18.1](https://img.shields.io/badge/LineageOS-18.1-167C80?logo=lineageos&logoColor=white)
+![Device X00I / X00ID](https://img.shields.io/badge/Device-X00I%20%2F%20X00ID-425466)
+![Kernel 4.19.325 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325%20ThinLTO-425466)
+![Android security patch 2026-12-05](https://img.shields.io/badge/Android%20patch-2026--12--05-167C80)
+
+Unofficial Android 11 build for the **ZenFone 4 Max and 4 Max Pro** (ZC554KL) using the Mi-Thorium vendor stack.
 
 [**Releases**](https://github.com/swiftxzs/LineageOS_X00I/releases) · [Install](#flashing) · [Update](#updating) · [Build from source](#building) · [Repositories](#source-trees)
 
@@ -40,32 +45,39 @@ Unofficial Android 11 build for the **ZenFone 4 Max and 4 Max Pro** (ZC554KL, `X
 >
 > Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Never flash Xiaomi `modem`, `tz`, `rpm`, `sbl1` or `aboot` partitions on the X00I.
 
-### Clean install
+### Clean flash
 
-You’ll need an unlocked bootloader, SebaUbuntu’s Lineage Recovery (recommended) or TWRP, and ADB on your computer.
+Use this for a first install or when switching ROMs. Already running this build? See [Updating](#updating).
 
-Download the X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) when available. Hold **Power + Volume Down** to enter recovery, then follow the column for your recovery.
+1. **Back up your data** to a computer or external drive. Check that your phone is the ZC554KL and runs ASUS firmware `16.0200.1907.28`.
+2. **Prepare the phone and PC.** Unlock the bootloader, install SebaUbuntu’s Lineage Recovery (recommended) or TWRP, and set up ADB on your computer.
+3. **Download the ROM.** Save the X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
+4. **Boot into recovery.** Power off the phone, then hold **Power + Volume Down**.
+5. **Format data.** Follow the instructions for your recovery only.
+   - **Lineage Recovery** → Factory reset → Format data/factory reset → Format data.
+   - **TWRP** → Wipe → Format Data → type `yes`. Then go to Wipe → Advanced Wipe, select Dalvik / ART Cache and System, and swipe to wipe.
+6. **Start ADB sideload.** Connect the phone to your PC over USB.
+   - **Lineage Recovery** → Apply update → Apply from ADB.
+   - **TWRP** → Advanced → ADB Sideload → swipe to start.
+7. **Flash the ROM.** Open a terminal in the download folder and run the following command, replacing the example filename with your ZIP’s name.
 
-| Step | Lineage Recovery | TWRP |
-| :--- | :--- | :--- |
-| 1. Format data | Factory reset → Format data/factory reset → Format data | Wipe → Format Data → type `yes`, then wipe Dalvik and System |
-| 2. Start sideload | Apply update → Apply from ADB | Advanced → ADB Sideload |
+   ```bash
+   adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
+   ```
 
-Connect the phone over USB. In the download folder, replace the example filename below with the name of your ZIP.
+   If Lineage Recovery warns about the unofficial `testkey` signature, select **Yes** only if you’ve verified the ZIP and trust its source. Wait for recovery to confirm the installation succeeded.
 
-```bash
-adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
-```
-
-Lineage Recovery may warn about the unofficial `testkey` signature. Only select **Yes** if you trust the source and have verified the package.
-
-If you want Google apps, repeat step 2 and sideload the **ARM64 Android 11** GApps ZIP before the first boot.
-
-Select **Reboot system now**.
+8. **Optional — flash GApps.** Before the first boot, repeat steps 6 and 7 using the GApps ZIP instead of the ROM ZIP.
+9. **Reboot.** Select **Reboot system now** in Lineage Recovery or **Reboot → System** in TWRP.
 
 ### Updating
 
-Check the release notes and back up your data. To update this ROM without wiping data, boot into recovery and **skip step 1**. Start ADB sideload, send the new ZIP and reboot.
+For a dirty flash from an earlier build of this ROM, **do not format data** unless the release notes require a clean install.
+
+1. Read the [release notes](https://github.com/swiftxzs/LineageOS_X00I/releases), back up your data and download the new X00I ZIP.
+2. Power off the phone and hold **Power + Volume Down** to enter recovery.
+3. Connect over USB and follow [steps 6 and 7](#clean-flash) with the new ROM ZIP.
+4. Once recovery confirms the update succeeded, reboot into Android.
 
 ## Building
 
