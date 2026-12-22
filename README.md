@@ -217,6 +217,14 @@ Companion repo: `default.xml` kernel manifest, `x00i-mithorium.xml` ROM manifest
 
 </details>
 
+## Reporting problems
+
+[Open an issue](https://github.com/swiftxzs/LineageOS_X00I/issues/new/choose) with your ROM build, phone model, previous ASUS firmware and recovery. Attach a logcat if you can, with phone numbers, IMEI and account details removed.
+
+## License
+
+The guide and manifest in this repository use the [MIT License](LICENSE). The ROM, kernel, source trees and vendor blobs keep their own licenses.
+
 ## Credits
 
 - [**LineageOS**](https://github.com/LineageOS) — LineageOS 18.1 & ongoing community security backports
