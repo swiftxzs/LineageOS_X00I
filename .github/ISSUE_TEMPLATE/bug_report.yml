@@ -1,0 +1,53 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Attach a logcat if you can. Remove phone numbers, IMEI and account details first."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: ROM build
+      placeholder: "lineage-18.1-20261218-v2-UNOFFICIAL-X00I"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and RAM
+      placeholder: "ZC554KL, 3 GB"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: ASUS firmware before flashing
+      placeholder: "16.0200.1907.28"
+    validations:
+      required: true
+  - type: input
+    id: recovery
+    attributes:
+      label: Recovery
+      placeholder: "Lineage Recovery or TWRP"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Logs or screenshots
