@@ -50,8 +50,7 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 > [!WARNING]
 > Back up your files off the phone before unlocking or formatting. A clean install erases your data.
 >
-> Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Never flash Xiaomi `modem`, `tz`, `rpm`, `sbl1` or `aboot` partitions on the X00I.
-
+> Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware.
 ### Recovery
 
 Install **one** recovery. If you already have either one, skip to [Clean flash](#clean-flash) or [Updating](#updating).
