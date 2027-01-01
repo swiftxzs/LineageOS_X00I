@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/lineageos-18.1-hero.png" alt="LineageOS 18.1" width="760">
+</p>
+
 <h1 align="center">LineageOS for ASUS ZenFone 4 Max</h1>
 
 <div align="center">
