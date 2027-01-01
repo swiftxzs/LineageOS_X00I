@@ -4,8 +4,8 @@
 
 ![LineageOS 18.1](https://img.shields.io/badge/LineageOS-18.1-167C80?logo=lineageos&logoColor=white)
 ![Device X00I / X00ID](https://img.shields.io/badge/Device-X00I%20%2F%20X00ID-425466)
-![Kernel 4.19.325 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325%20ThinLTO-425466)
-![Android security patch 2026-12-05](https://img.shields.io/badge/Android%20patch-2026--12--05-167C80)
+![Kernel 4.19.325-cip138 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325--cip138%20ThinLTO-425466)
+![Android security patch 2026-12-05 (backported)](https://img.shields.io/badge/Android%20patch-2026--12--05%20(backported)-167C80)
 ![SELinux Enforcing](https://img.shields.io/badge/SELinux-Enforcing-2E7D32)
 
 </div>
@@ -24,19 +24,19 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 | Controls | Goodix fingerprint reader, Home, Back and Recents |
 | LED | Dual Red/Green charging & notification LED (solid green when full) |
 | Sensors | All 41, including motion, compass, light and proximity |
-| Security | SELinux Enforcing, `user` build (signed), PIN/Pattern lock, opt-in FDE |
+| Security | SELinux Enforcing, `user` build (signed), PIN/Pattern lock, FBE v2 encryption |
 | Battery | PMI8950 charging, 5,000 mAh power profile and real-zone thermal config |
 
 <details>
 <summary>Security patches, kernel and drivers</summary>
 
-**Patch levels** · Android `2026-12-05` (community backports) · Vendor `2020-03-05`
+**Patch levels** · Android `2026-12-05` (backported — LineageOS 18.1 community backports on AOSP `2024-02-05` base) · Vendor `2020-03-05` (carried over from `asus/msm8937-common` `X00PD` Android 10; combines ASUS X00I Pie `16.0200.1907.28` board blobs and Mi-Thorium CAF `LA.UM.9.6.x` platform blobs)
 
 | Component | Details |
 |---|---|
 | **Device** | ASUS ZenFone 4 Max / 4 Max Pro (`X00I` / `X00ID` / `ZC554KL`, MSM8937 + PMI8950) |
 | **OS** | LineageOS 18.1 (Android 11, **`user` build**, **SELinux Enforcing**, System-as-Root, native VINTF `COMPATIBLE`) |
-| **Kernel** | `4.19.325-cip136-st20-phoenix` — Clang 14 ThinLTO + LLD (`-mcpu=cortex-a53`), PSI LMKD enabled, `CONFIG_DEBUG_FS=n`, BBR, WireGuard 1.0, exFAT, ZRAM, `HZ_250` |
+| **Kernel** | `4.19.325-cip138-st22-phoenix` — Clang 14 ThinLTO + LLD (`-mcpu=cortex-a53`), PSI LMKD enabled, `CONFIG_DEBUG_FS=n`, BBR, WireGuard 1.0, exFAT, ZRAM, `HZ_250` |
 | **CAF HALs** | Audio / Display / Media `LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0` · Adreno `LA.UM.9.6.3.r1-06200-89xx.0` |
 | **Radio / GNSS** | `mithorium-common-4.19` (`IRadio@1.5`, `IImsRadio@1.6`, `IGnss@2.1`) |
 | **Baseband** | `MPSS.JO.3.1-00138-8937_GENNS_PACK-3` |
@@ -184,7 +184,7 @@ mka bacon -j$(nproc)
 
 [**android_device_asus_X00I**](https://github.com/swiftxzs/android_device_asus_X00I) · `mithorium-4.19`
 
-X00I device tree rebased onto `mithorium-common`: System-as-Root & `cache`-as-`/vendor` partition layout, `X00IFrameworksResOverlay` (5000 mAh power profile), `qcom-tpd.kl` & headset keylayouts, `vendor.prop`, and Goodix/VINTF bring-up.
+X00I device tree rebased onto `mithorium-common`: System-as-Root & `cache`-as-`/vendor` partition layout, FBE v2 (`inlinecrypt`), `X00IFrameworksResOverlay` (5000 mAh power profile), `qcom-tpd.kl` & headset keylayouts, `vendor.prop`, and Goodix `gx_fpd` Enforcing SELinux/VINTF bring-up.
 
 [**proprietary_vendor_asus_X00I**](https://github.com/swiftxzs/proprietary_vendor_asus_X00I) · `mithorium-4.19`
 
@@ -192,7 +192,7 @@ Conflict-free X00I proprietary blobs extracted from ASUS Pie (zero overlap with 
 
 [**kernel_msm-4.19**](https://github.com/swiftxzs/kernel_msm-4.19) · `mithorium/a13/master`
 
-Linux `4.19.325-cip136-st20` kernel with `x00i_defconfig`: Clang 14 ThinLTO, TCP BBR, `fq`/`fq_codel`, WireGuard 1.0, exFAT, ZSTD + ZRAM writeback, `HZ_250`, power-efficient workqueues, and stripped unused drivers/debug overhead.
+Linux `4.19.325-cip138-st22` kernel with `x00i_defconfig`: Clang 14 ThinLTO, TCP BBR, `fq`/`fq_codel`, WireGuard 1.0, exFAT, ZSTD + ZRAM writeback, `HZ_250`, power-efficient workqueues, and stripped unused drivers/debug overhead.
 
 [**kernel_devicetree_xiaomi-msm8937**](https://github.com/swiftxzs/kernel_devicetree_xiaomi-msm8937) · `dts/mi8937/4.19/master`
 
