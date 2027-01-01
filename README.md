@@ -5,7 +5,7 @@
 ![LineageOS 18.1](https://img.shields.io/badge/LineageOS-18.1-167C80?logo=lineageos&logoColor=white)
 ![Device X00I / X00ID](https://img.shields.io/badge/Device-X00I%20%2F%20X00ID-425466)
 ![Kernel 4.19.325-cip138 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325--cip138%20ThinLTO-425466)
-![Android security patch 2026-12-05 (backported)](https://img.shields.io/badge/Android%20patch-2026--12--05%20(backported)-167C80)
+![Android security patch 2026-12-05 (backported)](https://img.shields.io/badge/Android%20patch-2026--12--05%20%28backported%29-167C80)
 ![SELinux Enforcing](https://img.shields.io/badge/SELinux-Enforcing-2E7D32)
 
 </div>
@@ -83,28 +83,24 @@ Use the signed **Lineage Recovery (`recovery-v3.img`)** published on the [Releas
 
 ### Clean flash
 
-Use this for a first install or when switching ROMs. Already running this build? See [Updating](#updating).
+Use this for a first install or when switching from stock or an unencrypted/FDE build to FBE v2. Already running v3? See [Updating](#updating).
 
 1. **Back up your data** to a computer or external drive. Check that your phone is the ZC554KL and runs ASUS firmware `16.0200.1907.28`.
-2. **Check your setup.** You’ll need ADB on your PC and [Lineage Recovery or TWRP](#recovery) on the phone.
-3. **Download the ROM.** Save the X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
+2. **Check your setup.** You’ll need ADB on your PC and the signed [Lineage Recovery (`recovery-v3.img`)](#recovery) installed on the phone.
+3. **Download the ROM.** Save the latest X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
 4. **Open recovery.** If you’re already there, continue to step 5. Otherwise, power off the phone and hold **Power + Volume Down**.
-5. **Format data.** Follow the instructions for your recovery only.
-   - **Lineage Recovery** → Factory reset → Format data/factory reset → Format data.
-   - **TWRP** → Wipe → Format Data → type `yes`. Then go to Wipe → Advanced Wipe, select Dalvik / ART Cache and System, and swipe to wipe.
-6. **Start ADB sideload.** Connect the phone to your PC over USB.
-   - **Lineage Recovery** → Apply update → Apply from ADB.
-   - **TWRP** → Advanced → ADB Sideload → swipe to start.
-7. **Flash the ROM.** Open a terminal in the download folder and run the following command, replacing the example filename with your ZIP’s name.
+5. **Format data.** Select **Factory reset** > **Format data/factory reset** > **Format data**.
+6. **Start ADB sideload.** Connect the phone to your PC over USB, then select **Apply update** > **Apply from ADB**.
+7. **Flash the ROM.** Open a terminal in the download folder and run:
 
    ```bash
-   adb sideload lineage-18.1-20261218-UNOFFICIAL-X00I.zip
+   adb sideload lineage-18.1-20270101-UNOFFICIAL-X00I.zip
    ```
 
-   If Lineage Recovery warns about the unofficial `testkey` signature, select **Yes** only if you’ve verified the ZIP and trust its source. Wait for recovery to confirm the installation succeeded.
+   With `recovery-v3.img`, the release-key signature verifies automatically. Wait for recovery to confirm the installation succeeded.
 
 8. **Optional — flash GApps.** Before the first boot, repeat steps 6 and 7 using the GApps ZIP instead of the ROM ZIP.
-9. **Reboot.** Select **Reboot system now** in Lineage Recovery or **Reboot → System** in TWRP.
+9. **Reboot.** Select **Reboot system now**.
 
 ### Updating
 
