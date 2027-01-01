@@ -53,73 +53,33 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 > Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware.
 ### Recovery
 
-Install **one** recovery. If you already have either one, skip to [Clean flash](#clean-flash) or [Updating](#updating).
+Use the signed **Lineage Recovery (`recovery-v3.img`)** published on the [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) page. It bundles the `4.19.325-cip138-st22` kernel, the matching **FBE v2** `recovery.fstab` (required so Format Data creates `/data` with ext4 encryption enabled), and the matching release signing key so ROM sideloads verify cleanly.
 
-<details>
-<summary><strong>Lineage Recovery by SebaUbuntu</strong> (recommended)</summary>
-
-
-1. **Check your device.** These steps require a ZenFone 4 Max or Max Pro (ZC554KL, `X00I` / `X00ID`) with an unlocked bootloader. Back up your data before unlocking.
-2. **Set up your PC.** Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and make sure `adb` and `fastboot` are on your PATH.
-3. **Download [SebaUbuntu’s recovery.img](https://lineage.sebaubuntu.dev/X00I/20210902/recovery.img).** From the [2 September 2021 X00I folder](https://lineage.sebaubuntu.dev/X00I/20210902/), you only need `recovery.img`. Leave `boot.img` and the older ROM ZIP alone.
+1. **Check your device.** Requires an ASUS ZenFone 4 Max / 4 Max Pro (ZC554KL, `X00I` / `X00ID`) with an unlocked bootloader on **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Back up your data before unlocking or formatting.
+2. **Set up your PC.** Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and make sure `adb` and `fastboot` are on your `PATH`.
+3. **Download [`recovery-v3.img`](https://github.com/swiftxzs/LineageOS_X00I/releases/download/v2027.01.01-v3-lineage18.1/recovery-v3.img)** from the [latest release](https://github.com/swiftxzs/LineageOS_X00I/releases/latest).
 4. **Enter Fastboot.** Power off the phone. Hold **Power + Volume Up** until Fastboot appears, then connect the phone to your PC over USB.
-5. **Check the connection.** Open a terminal in the folder containing `recovery.img` and run:
+5. **Check the connection.** Open a terminal in the folder containing `recovery-v3.img` and run:
 
    ```bash
    fastboot devices
    ```
 
-   Continue only if you see your phone’s serial number followed by `fastboot`. If the list is empty, check the cable and USB drivers.
+   Continue only if you see your phone’s serial number followed by `fastboot`.
 
-6. **Flash the recovery partition.** Wait for both the transfer and write to report `OKAY`. Stop if either fails.
-
-   ```bash
-   fastboot flash recovery recovery.img
-   ```
-
-7. **Boot straight into recovery.** Hold **Volume Down** while running the command below. Keep holding it until recovery opens so Android doesn’t restore stock recovery on first boot.
+6. **Flash the recovery partition.** Wait for both transfer and write to report `OKAY`:
 
    ```bash
-   fastboot reboot
+   fastboot flash recovery recovery-v3.img
    ```
 
-   Confirm that you see **Lineage Recovery** and **Apply update** before proceeding. If stock recovery opens, stop before formatting data.
-
-</details>
-
-<details>
-<summary><strong>Official TWRP by Team Win</strong> (3.2.2-0, July 2018)</summary>
-
-[Team Win’s X00I guide](https://twrp.me/asus/asuszenfone4max.html) · [All official X00I downloads](https://dl.twrp.me/X00I/)
-
-This image predates Android 11. Compatibility with this ROM is unverified. If you plan to boot stock ASUS firmware again, **keep System read-only**. Team Win warns that modifying System can prevent the stock kernel from booting because of dm-verity.
-
-1. **Check the prerequisites.** Confirm your phone is the ZC554KL (`X00I` / `X00ID`) with an unlocked bootloader. Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and add the folder to your PATH.
-2. **Download [twrp-3.2.2-0-X00I.img](https://dl.twrp.me/X00I/twrp-3.2.2-0-X00I.img.html)** from Team Win. Compare the file’s SHA-256 with the checksum on the download page. Stop if they differ.
-3. **Enter Fastboot.** Power off the phone, hold **Power + Volume Up** until Fastboot appears, then connect it to your PC over USB.
-4. **Check the connection.** Open a terminal in the download folder and run:
-
-   ```bash
-   fastboot devices
-   ```
-
-   Continue only if the phone’s serial number appears with `fastboot`.
-
-5. **Flash TWRP** to the recovery partition. Wait for both the transfer and write to report `OKAY`. Stop if either fails.
-
-   ```bash
-   fastboot flash recovery twrp-3.2.2-0-X00I.img
-   ```
-
-6. **Boot directly into TWRP.** Hold **Volume Down** while running the command below. Keep holding it until the recovery screen appears.
+7. **Boot straight into recovery.** Hold **Volume Down** while running the command below so Android doesn’t overwrite recovery on first boot:
 
    ```bash
    fastboot reboot
    ```
 
-   Confirm you see the **Team Win** screen before proceeding. If stock recovery appears, stop before wiping anything.
-
-</details>
+   Confirm that you see **Lineage Recovery** and **Apply update** before continuing.
 
 ### Clean flash
 
@@ -228,6 +188,6 @@ The guide and manifest in this repository use the [MIT License](LICENSE). The RO
 
 - [**LineageOS**](https://github.com/LineageOS) — LineageOS 18.1 & ongoing community security backports
 - [**Mi-Thorium**](https://github.com/Mi-Thorium) ([@me-cafebabe](https://github.com/me-cafebabe) & contributors) — `mithorium-common`, Linux 4.19 MSM8937 kernel/techpacks, and CAF `LA.UM.9.6.x` HALs & GPU blobs
-- [**SebaUbuntu**](https://github.com/SebaUbuntu) — Original X00I device tree, Lineage Recovery, and vendor bring-up
+- [**SebaUbuntu**](https://github.com/SebaUbuntu) — Original X00I device tree and vendor bring-up
 - [**CIP Project**](https://www.cip-project.org/) — Linux 4.19-cip LTS security backports
 - **ASUS & Qualcomm CAF** — Stock X00I firmware and MSM8937 platform support
