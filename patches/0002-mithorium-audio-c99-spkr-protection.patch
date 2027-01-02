@@ -1,0 +1,53 @@
+diff --git a/hal/audio_extn/cirrus_playback.c b/hal/audio_extn/cirrus_playback.c
+index b492fea..361adb7 100644
+--- a/hal/audio_extn/cirrus_playback.c
++++ b/hal/audio_extn/cirrus_playback.c
+@@ -476,7 +476,7 @@ exit:
+     return ret;
+ }
+ 
+-static void *audio_extn_cirrus_calibration_thread(void*) {
++static void *audio_extn_cirrus_calibration_thread(void *unused __unused) {
+     struct audio_device *adev = handle.adev_handle;
+     struct audio_usecase *uc_info_rx = NULL;
+     int ret = 0;
+@@ -576,7 +576,7 @@ exit:
+ }
+ 
+ #else
+-static void *audio_extn_cirrus_config_thread(void*) {
++static void *audio_extn_cirrus_config_thread(void *unused __unused) {
+     struct audio_device *adev = handle.adev_handle;
+     struct crus_sp_ioctl_header header;
+     struct cirrus_cal_result_t result;
+@@ -659,7 +659,7 @@ exit:
+ #endif
+ 
+ #ifdef ENABLE_CIRRUS_DETECTION
+-void *audio_extn_cirrus_failure_detect_thread(void*) {
++void *audio_extn_cirrus_failure_detect_thread(void *unused __unused) {
+     struct audio_device *adev = handle.adev_handle;
+     struct crus_sp_ioctl_header header;
+     struct mixer_ctl *ctl = NULL;
+diff --git a/hal/audio_extn/spkr_protection.c b/hal/audio_extn/spkr_protection.c
+index cc3e791..8e3364f 100644
+--- a/hal/audio_extn/spkr_protection.c
++++ b/hal/audio_extn/spkr_protection.c
+@@ -1170,7 +1170,7 @@ static void spkr_calibrate_wait()
+     pthread_mutex_unlock(&handle.cal_wait_cond_mutex);
+ }
+ 
+-static void* spkr_calibration_thread(void*)
++static void* spkr_calibration_thread(void *unused __unused)
+ {
+     unsigned long sec = 0;
+     int t0;
+@@ -1953,7 +1953,7 @@ static int get_spkr_prot_v_vali_param(int cal_fd __unused, int *status __unused,
+ }
+ #endif
+ 
+-static void* spkr_v_vali_thread(void*)
++static void* spkr_v_vali_thread(void *unused __unused)
+ {
+     int ret = 0;
+     struct audio_device *adev = handle.adev_handle;

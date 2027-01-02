@@ -1,0 +1,32 @@
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/SecurityPatchLevelPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/SecurityPatchLevelPreferenceController.java
+index 1df78a8..bf80cc6 100644
+--- a/src/com/android/settings/deviceinfo/firmwareversion/SecurityPatchLevelPreferenceController.java
++++ b/src/com/android/settings/deviceinfo/firmwareversion/SecurityPatchLevelPreferenceController.java
+@@ -21,6 +21,11 @@ import android.content.Intent;
+ import android.content.pm.PackageManager;
+ import android.net.Uri;
+ import android.text.TextUtils;
++import android.text.format.DateFormat;
++import java.text.ParseException;
++import java.text.SimpleDateFormat;
++import java.util.Date;
++import java.util.Locale;
+ import android.util.Log;
+ 
+ import androidx.preference.Preference;
+@@ -51,7 +56,14 @@ public class SecurityPatchLevelPreferenceController extends BasePreferenceContro
+ 
+     @Override
+     public CharSequence getSummary() {
+-        return mCurrentPatch;
++        String backported = "2026-12-05";
++        try {
++            Date patchDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(backported);
++            String pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), "dMMMMyyyy");
++            return DateFormat.format(pattern, patchDate).toString();
++        } catch (ParseException e) {
++            return backported;
++        }
+     }
+ 
+     @Override

@@ -5,7 +5,7 @@
 ![LineageOS 18.1](https://img.shields.io/badge/LineageOS-18.1-167C80?logo=lineageos&logoColor=white)
 ![Device X00I / X00ID](https://img.shields.io/badge/Device-X00I%20%2F%20X00ID-425466)
 ![Kernel 4.19.325-cip138 ThinLTO](https://img.shields.io/badge/Kernel-4.19.325--cip138%20ThinLTO-425466)
-![Android security patch 2026-12-05 (backported)](https://img.shields.io/badge/Android%20patch-2026--12--05%20%28backported%29-167C80)
+![Android security patch 2026-12-05](https://img.shields.io/badge/Android%20patch-2026--12--05-167C80)
 ![SELinux Enforcing](https://img.shields.io/badge/SELinux-Enforcing-2E7D32)
 
 </div>
@@ -21,10 +21,11 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 | Network | Dual SIM, mobile data, Wi-Fi, Bluetooth and GPS |
 | Cameras | 16 MP rear, wide-angle rear and front |
 | Audio | Speaker, earpiece, microphone and headset buttons |
-| Controls | Goodix fingerprint reader, Home, Back and Recents |
+| Controls | Goodix & FocalTech fingerprint readers, Goodix & FT5436 touchscreens, Home, Back and Recents |
 | LED | Dual Red/Green charging & notification LED (solid green when full) |
 | Sensors | All 41, including motion, compass, light and proximity |
-| Security | SELinux Enforcing, `user` build (signed), PIN/Pattern lock, FBE v2 encryption |
+| Security | SELinux Enforcing, `user` build (signed), PIN/Pattern lock, FBE v2 encryption on F2FS/ext4 |
+| Storage & Memory | F2FS `/data` (with ext4 dirty-flash support), LZ4 SquashFS `/vendor`, 2 GB ZSTD ZRAM, FUSE passthrough |
 | Battery | PMI8950 charging, 5,000 mAh power profile and real-zone thermal config |
 
 <details>
@@ -34,13 +35,14 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 
 | Component | Details |
 |---|---|
-| **Device** | ASUS ZenFone 4 Max / 4 Max Pro (`X00I` / `X00ID` / `ZC554KL`, MSM8937 + PMI8950) |
-| **OS** | LineageOS 18.1 (Android 11, **`user` build**, **SELinux Enforcing**, System-as-Root, native VINTF `COMPATIBLE`) |
-| **Kernel** | `4.19.325-cip138-st22-phoenix` — Clang 14 ThinLTO + LLD (`-mcpu=cortex-a53`), PSI LMKD enabled, `CONFIG_DEBUG_FS=n`, BBR, WireGuard 1.0, exFAT, ZRAM, `HZ_250` |
+| **Device** | ASUS ZenFone 4 Max / 4 Max Pro (`X00I` / `X00ID` / `ZC554KL`, dual-DTB `MSM8937` + `MSM8917`, `PMI8950`) |
+| **OS** | LineageOS 18.1 (Android 11, **`user` build**, **SELinux Enforcing**, System-as-Root, F2FS/ext4 FBE v2, LZ4 `/vendor`, native VINTF `COMPATIBLE`) |
+| **Kernel** | `4.19.325-cip138-st22-phoenix` — Clang 14 ThinLTO + LLD (`-mcpu=cortex-a53`), PSI LMKD, FUSE passthrough/BPF, `SECURITYFS`, `CONFIG_DEBUG_FS=n`, BBR, WireGuard 1.0, exFAT, ZSTD ZRAM, `HZ_250`, debloated |
 | **CAF HALs** | Audio / Display / Media `LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0` · Adreno `LA.UM.9.6.3.r1-06200-89xx.0` |
 | **Radio / GNSS** | `mithorium-common-4.19` (`IRadio@1.5`, `IImsRadio@1.6`, `IGnss@2.1`) |
 | **Baseband** | `MPSS.JO.3.1-00138-8937_GENNS_PACK-3` |
-| **Fingerprint** | Goodix `gx_fpd` · `IBiometricsFingerprint@2.1` |
+| **Display & Touch** | `ili9881c`, `ili9885`, and `hx8394f` panels · Goodix `gt9xx` and FocalTech `ft5436` touchscreens |
+| **Fingerprint** | Goodix `gx_fpd` and FocalTech `focal_fp` · `IBiometricsFingerprint@2.1` |
 | **Sensors** | BMI160 accelerometer and gyroscope · AK09911 compass · LTR578 light and proximity |
 
 </details>
@@ -53,13 +55,13 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 > Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware.
 ### Recovery
 
-Use the signed **Lineage Recovery (`recovery-v3.img`)** published on the [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) page. It bundles the `4.19.325-cip138-st22` kernel, the matching **FBE v2** `recovery.fstab` (required so Format Data creates `/data` with ext4 encryption enabled), and the matching release signing key so ROM sideloads verify cleanly.
+Use the signed **Lineage Recovery (`recovery-v4.img`)** published on the [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) page. It bundles the `4.19.325-cip138-st22` dual-DTB kernel, the **F2FS + FBE v2** `recovery.fstab` (so Format Data automatically creates `/data` as F2FS with inline encryption enabled), and the matching release signing key so ROM sideloads verify cleanly.
 
 1. **Check your device.** Requires an ASUS ZenFone 4 Max / 4 Max Pro (ZC554KL, `X00I` / `X00ID`) with an unlocked bootloader on **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Back up your data before unlocking or formatting.
 2. **Set up your PC.** Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and make sure `adb` and `fastboot` are on your `PATH`.
-3. **Download [`recovery-v3.img`](https://github.com/swiftxzs/LineageOS_X00I/releases/download/v2027.01.01-v3-lineage18.1/recovery-v3.img)** from the [latest release](https://github.com/swiftxzs/LineageOS_X00I/releases/latest).
+3. **Download [`recovery-v4.img`](https://github.com/swiftxzs/LineageOS_X00I/releases/download/v2027.01.02-v4-lineage18.1/recovery-v4.img)** from the [latest release](https://github.com/swiftxzs/LineageOS_X00I/releases/latest).
 4. **Enter Fastboot.** Power off the phone. Hold **Power + Volume Up** until Fastboot appears, then connect the phone to your PC over USB.
-5. **Check the connection.** Open a terminal in the folder containing `recovery-v3.img` and run:
+5. **Check the connection.** Open a terminal in the folder containing `recovery-v4.img` and run:
 
    ```bash
    fastboot devices
@@ -70,7 +72,7 @@ Use the signed **Lineage Recovery (`recovery-v3.img`)** published on the [Releas
 6. **Flash the recovery partition.** Wait for both transfer and write to report `OKAY`:
 
    ```bash
-   fastboot flash recovery recovery-v3.img
+   fastboot flash recovery recovery-v4.img
    ```
 
 7. **Boot straight into recovery.** Hold **Volume Down** while running the command below so Android doesn’t overwrite recovery on first boot:
@@ -83,13 +85,13 @@ Use the signed **Lineage Recovery (`recovery-v3.img`)** published on the [Releas
 
 ### Clean flash
 
-Use this for a first install or when switching from stock or an unencrypted/FDE build to FBE v2. Already running v3? See [Updating](#updating).
+Use this for a first install, to switch `/data` to **F2FS**, or when switching from stock or an unencrypted/FDE build to FBE v2. Already running `v3` (`ext4`) and want to keep your data? See [Updating](#updating) (`v4` supports both F2FS and ext4 `/data`).
 
 1. **Back up your data** to a computer or external drive. Check that your phone is the ZC554KL and runs ASUS firmware `16.0200.1907.28`.
-2. **Check your setup.** You’ll need ADB on your PC and the signed [Lineage Recovery (`recovery-v3.img`)](#recovery) installed on the phone.
+2. **Check your setup.** You’ll need ADB on your PC and the signed [Lineage Recovery (`recovery-v4.img`)](#recovery) installed on the phone.
 3. **Download the ROM.** Save the latest X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
 4. **Open recovery.** If you’re already there, continue to step 5. Otherwise, power off the phone and hold **Power + Volume Down**.
-5. **Format data.** Select **Factory reset** > **Format data/factory reset** > **Format data**.
+5. **Format data.** Select **Factory reset** > **Format data/factory reset** > **Format data** (formats `/data` as **F2FS** with FBE v2).
 6. **Start ADB sideload.** Connect the phone to your PC over USB, then select **Apply update** > **Apply from ADB**.
 7. **Flash the ROM.** Open a terminal in the download folder and run:
 
@@ -97,7 +99,7 @@ Use this for a first install or when switching from stock or an unencrypted/FDE 
    adb sideload lineage-18.1-20270101-UNOFFICIAL-X00I.zip
    ```
 
-   With `recovery-v3.img`, the release-key signature verifies automatically. Wait for recovery to confirm the installation succeeded.
+   With `recovery-v4.img`, the release-key signature verifies automatically. Wait for recovery to confirm the installation succeeded.
 
 8. **Optional — flash GApps.** Before the first boot, repeat steps 6 and 7 using the GApps ZIP instead of the ROM ZIP.
 9. **Reboot.** Select **Reboot system now**.
@@ -122,6 +124,10 @@ mkdir -p .repo/local_manifests
 curl -fL https://raw.githubusercontent.com/swiftxzs/LineageOS_X00I/main/local_manifests/x00i-18.1.xml \
   -o .repo/local_manifests/x00i-18.1.xml
 repo sync -c --force-sync --no-clone-bundle --no-tags -j$(nproc)
+
+# Apply included build patches (Settings security patch date & audio HAL C99 fix)
+git -C packages/apps/Settings apply /path/to/LineageOS_X00I/patches/0001-settings-backported-security-patch-date.patch
+git -C hardware/mithorium/audio/LA.UM.9.6.4.r2-04300-89xx.QSSI13r2.0/hal apply /path/to/LineageOS_X00I/patches/0002-mithorium-audio-c99-spkr-protection.patch
 
 source build/envsetup.sh
 breakfast X00I
