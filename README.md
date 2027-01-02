@@ -22,7 +22,7 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 | Cameras | 16 MP rear, wide-angle rear and front |
 | Audio | Speaker, earpiece, microphone and headset buttons |
 | Controls | Goodix & FocalTech fingerprint readers, Goodix & FT5436 touchscreens, Home, Back and Recents |
-| LED | Dual Red/Green charging & notification LED (solid green when full) |
+| LED | Dual Red/Green charging, notification & offline-charging battery-level LED |
 | Sensors | All 41, including motion, compass, light and proximity |
 | Security | SELinux Enforcing, `user` build (signed), PIN/Pattern lock, FBE v2 encryption on F2FS/ext4 |
 | Storage & Memory | F2FS `/data` (with ext4 dirty-flash support), LZ4 SquashFS `/vendor`, 2 GB ZSTD ZRAM, FUSE passthrough |
@@ -55,13 +55,13 @@ Unofficial Android 11 build for the **ASUS ZenFone 4 Max and 4 Max Pro** (ZC554K
 > Use **ASUS Android 9 Pie `16.0200.1907.28`** firmware.
 ### Recovery
 
-Use the signed **Lineage Recovery (`recovery-v4.img`)** published on the [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) page. It bundles the `4.19.325-cip138-st22` dual-DTB kernel, the **F2FS + FBE v2** `recovery.fstab` (so Format Data automatically creates `/data` as F2FS with inline encryption enabled), and the matching release signing key so ROM sideloads verify cleanly.
+Use the signed **Lineage Recovery (`recovery-v4.1.img`)** published on the [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) page. It bundles the `4.19.325-cip138-st22` dual-DTB kernel, the **F2FS + FBE v2** `recovery.fstab` (so Format Data automatically creates `/data` as F2FS with inline encryption enabled), and the matching release signing key so ROM sideloads verify cleanly.
 
 1. **Check your device.** Requires an ASUS ZenFone 4 Max / 4 Max Pro (ZC554KL, `X00I` / `X00ID`) with an unlocked bootloader on **ASUS Android 9 Pie `16.0200.1907.28`** firmware. Back up your data before unlocking or formatting.
 2. **Set up your PC.** Install [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and make sure `adb` and `fastboot` are on your `PATH`.
-3. **Download [`recovery-v4.img`](https://github.com/swiftxzs/LineageOS_X00I/releases/download/v2027.01.02-v4-lineage18.1/recovery-v4.img)** from the [latest release](https://github.com/swiftxzs/LineageOS_X00I/releases/latest).
+3. **Download [`recovery-v4.1.img`](https://github.com/swiftxzs/LineageOS_X00I/releases/download/v2027.01.02-v4.1-lineage18.1/recovery-v4.1.img)** from the [latest release](https://github.com/swiftxzs/LineageOS_X00I/releases/latest).
 4. **Enter Fastboot.** Power off the phone. Hold **Power + Volume Up** until Fastboot appears, then connect the phone to your PC over USB.
-5. **Check the connection.** Open a terminal in the folder containing `recovery-v4.img` and run:
+5. **Check the connection.** Open a terminal in the folder containing `recovery-v4.1.img` and run:
 
    ```bash
    fastboot devices
@@ -72,7 +72,7 @@ Use the signed **Lineage Recovery (`recovery-v4.img`)** published on the [Releas
 6. **Flash the recovery partition.** Wait for both transfer and write to report `OKAY`:
 
    ```bash
-   fastboot flash recovery recovery-v4.img
+   fastboot flash recovery recovery-v4.1.img
    ```
 
 7. **Boot straight into recovery.** Hold **Volume Down** while running the command below so Android doesn’t overwrite recovery on first boot:
@@ -88,7 +88,7 @@ Use the signed **Lineage Recovery (`recovery-v4.img`)** published on the [Releas
 Use this for a first install, to switch `/data` to **F2FS**, or when switching from stock or an unencrypted/FDE build to FBE v2. Already running `v3` (`ext4`) and want to keep your data? See [Updating](#updating) (`v4` supports both F2FS and ext4 `/data`).
 
 1. **Back up your data** to a computer or external drive. Check that your phone is the ZC554KL and runs ASUS firmware `16.0200.1907.28`.
-2. **Check your setup.** You’ll need ADB on your PC and the signed [Lineage Recovery (`recovery-v4.img`)](#recovery) installed on the phone.
+2. **Check your setup.** You’ll need ADB on your PC and the signed [Lineage Recovery (`recovery-v4.1.img`)](#recovery) installed on the phone.
 3. **Download the ROM.** Save the latest X00I ZIP from [Releases](https://github.com/swiftxzs/LineageOS_X00I/releases/latest) to your PC. Leave it zipped. If you want Google apps, download an **ARM64 Android 11** GApps ZIP too.
 4. **Open recovery.** If you’re already there, continue to step 5. Otherwise, power off the phone and hold **Power + Volume Down**.
 5. **Format data.** Select **Factory reset** > **Format data/factory reset** > **Format data** (formats `/data` as **F2FS** with FBE v2).
@@ -96,10 +96,10 @@ Use this for a first install, to switch `/data` to **F2FS**, or when switching f
 7. **Flash the ROM.** Open a terminal in the download folder and run:
 
    ```bash
-   adb sideload lineage-18.1-20270101-UNOFFICIAL-X00I.zip
+   adb sideload lineage-18.1-20270102-UNOFFICIAL-X00I.zip
    ```
 
-   With `recovery-v4.img`, the release-key signature verifies automatically. Wait for recovery to confirm the installation succeeded.
+   With `recovery-v4.1.img`, the release-key signature verifies automatically. Wait for recovery to confirm the installation succeeded.
 
 8. **Optional — flash GApps.** Before the first boot, repeat steps 6 and 7 using the GApps ZIP instead of the ROM ZIP.
 9. **Reboot.** Select **Reboot system now**.
